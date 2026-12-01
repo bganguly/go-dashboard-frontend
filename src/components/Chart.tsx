@@ -70,6 +70,7 @@ export default function Chart({ endpoint = "/api/aggregates", topN = DEFAULT_TOP
   const [range, setRange] = useState(defaultRange);
   const onTotalChangeRef = useRef(onTotalChange);
   const [loading, setLoading] = useState(false);
+  const [fetchedOnce, setFetchedOnce] = useState(false);
   const [warmingUp, setWarmingUp] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showOthers, setShowOthers] = useState(false);
@@ -102,6 +103,7 @@ export default function Chart({ endpoint = "/api/aggregates", topN = DEFAULT_TOP
       const json = await res.json();
       setRawData(Array.isArray(json.data) ? json.data : []);
       setApiTotal(typeof json.totalOrders === "number" ? json.totalOrders : null);
+      setFetchedOnce(true);
     } catch (err) {
       if ((err as Error).name === "AbortError") return;
       lastRequestKeyRef.current = null; // allow a retry of the same params after a real failure
@@ -215,7 +217,11 @@ export default function Chart({ endpoint = "/api/aggregates", topN = DEFAULT_TOP
       <header className="mb-3 flex items-center justify-between">
         <div>
           <h2 className="text-base font-semibold">Aggregates</h2>
-          <p className="text-xs text-gray-500">{range.from} → {range.to}<span className="ml-2 text-gray-400">drag slider to rescan</span></p>
+          <p className="text-xs text-gray-500">
+            {fetchedOnce
+              ? <>{range.from} → {range.to}<span className="ml-2 text-gray-400">drag slider to rescan</span></>
+              : <span className="inline-block h-3 w-32 animate-pulse rounded bg-gray-200 align-middle dark:bg-gray-700" />}
+          </p>
         </div>
         {loading && <span className="text-xs text-indigo-500" aria-live="polite">updating…</span>}
       </header>
@@ -233,7 +239,7 @@ export default function Chart({ endpoint = "/api/aggregates", topN = DEFAULT_TOP
                 </span>
               ) : "Loading…"}
             </>
-          ) : "No data."}
+          ) : (backendReady && fetchedOnce && !loading ? "No data." : null)}
         </div>
       ) : (
         <>
