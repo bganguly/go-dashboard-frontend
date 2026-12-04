@@ -238,124 +238,112 @@ export default function App() {
               position: 'absolute',
               left: '50%',
               transform: 'translateX(-50%)',
-              fontSize: '0.75rem',
-              color: '#52525b',
+              fontWeight: 600,
+              fontSize: '0.9375rem',
+              color: '#e2e4ef',
             }}
           >
             Go Dashboard
           </span>
-        </div>
-      </nav>
-      <main className="w-full px-5 py-8">
-        <header className="mb-6 flex items-start justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
-            <p className="text-sm text-gray-500">Aggregates, search, and order history.</p>
-            <div className="flex items-center gap-2 mt-1">
-              {import.meta.env.VITE_DEMO_SCALE && (
-                <span
-                  className="inline-block text-[11px] px-2 py-0.5 rounded-full font-medium"
-                  style={{
-                    background: 'rgba(99,102,241,0.10)',
-                    border: '1px solid rgba(99,102,241,0.25)',
-                    color: '#818cf8',
-                  }}
-                >
-                  demo · {import.meta.env.VITE_DEMO_SCALE}
-                </span>
-              )}
-              {backendRuntime && (
-                <span
-                  className="inline-block text-[11px] px-2 py-0.5 rounded-full font-medium"
-                  style={
-                    backendRuntime === 'gke'
-                      ? {
-                          background: 'rgba(16,185,129,0.10)',
-                          border: '1px solid rgba(16,185,129,0.25)',
-                          color: '#34d399',
-                        }
-                      : {
-                          background: 'rgba(251,146,60,0.10)',
-                          border: '1px solid rgba(251,146,60,0.25)',
-                          color: '#fb923c',
-                        }
-                  }
-                >
-                  backend · {backendRuntime}
-                </span>
-              )}
-            </div>
-          </div>
-          <div className="flex flex-1 justify-center px-4">
-            {wakeStatus && (
-              <div
-                className="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm"
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginLeft: 'auto' }}>
+            {backendRuntime && (
+              <span
                 style={
-                  wakeStatus === 'ready'
+                  backendRuntime === 'gke'
                     ? {
-                        background: 'rgba(34,197,94,0.12)',
-                        border: '1px solid rgba(34,197,94,0.30)',
-                        color: '#4ade80',
+                        fontSize: '0.6875rem',
+                        padding: '0.125rem 0.5rem',
+                        borderRadius: '9999px',
+                        fontWeight: 500,
+                        background: 'rgba(16,185,129,0.10)',
+                        border: '1px solid rgba(16,185,129,0.25)',
+                        color: '#34d399',
                       }
                     : {
-                        background: 'rgba(251,191,36,0.12)',
-                        border: '1px solid rgba(251,191,36,0.30)',
-                        color: '#fbbf24',
+                        fontSize: '0.6875rem',
+                        padding: '0.125rem 0.5rem',
+                        borderRadius: '9999px',
+                        fontWeight: 500,
+                        background: 'rgba(251,146,60,0.10)',
+                        border: '1px solid rgba(251,146,60,0.25)',
+                        color: '#fb923c',
                       }
                 }
               >
-                {wakeStatus === 'waking' ? (
-                  <>
-                    <svg className="h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
-                      <circle
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="3"
-                        strokeDasharray="60"
-                        strokeDashoffset="20"
-                      />
-                    </svg>
-                    Backend waking up from idle —
-                    <span className="ml-1 font-mono tabular-nums opacity-70">
-                      {(wakeMs / 1000).toFixed(1)}s
-                    </span>
-                  </>
-                ) : wakeStatus === 'ready' ? (
-                  <>
-                    <svg
-                      className="h-4 w-4 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                    >
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                    Backend ready
-                  </>
-                ) : (
-                  <>
-                    <svg className="h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
-                      <circle
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="3"
-                        strokeDasharray="60"
-                        strokeDashoffset="20"
-                      />
-                    </svg>
-                    Backend resolving request…
-                  </>
-                )}
-              </div>
+                backend · {backendRuntime}
+              </span>
+            )}
+            <ThemeToggle />
+          </div>
+        </div>
+      </nav>
+      <main className="w-full px-5 py-8">
+        {wakeStatus && (
+          <div
+            className="mb-4 flex items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm"
+            style={
+              wakeStatus === 'ready'
+                ? {
+                    background: 'rgba(34,197,94,0.12)',
+                    border: '1px solid rgba(34,197,94,0.30)',
+                    color: '#4ade80',
+                  }
+                : {
+                    background: 'rgba(251,191,36,0.12)',
+                    border: '1px solid rgba(251,191,36,0.30)',
+                    color: '#fbbf24',
+                  }
+            }
+          >
+            {wakeStatus === 'waking' ? (
+              <>
+                <svg className="h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeDasharray="60"
+                    strokeDashoffset="20"
+                  />
+                </svg>
+                Backend waking up from idle —
+                <span className="ml-1 font-mono tabular-nums opacity-70">
+                  {(wakeMs / 1000).toFixed(1)}s
+                </span>
+              </>
+            ) : wakeStatus === 'ready' ? (
+              <>
+                <svg
+                  className="h-4 w-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Backend ready
+              </>
+            ) : (
+              <>
+                <svg className="h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeDasharray="60"
+                    strokeDashoffset="20"
+                  />
+                </svg>
+                Backend resolving request…
+              </>
             )}
           </div>
-          <ThemeToggle />
-        </header>
+        )}
         <div className="flex flex-col gap-6 lg:flex-row">
           <FilterSidebar
             value={filters}
