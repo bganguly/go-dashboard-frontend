@@ -277,73 +277,76 @@ export default function App() {
           </div>
         </div>
       </nav>
-      <main className="w-full px-5 py-8">
-        {wakeStatus && (
-          <div
-            className="mb-4 flex items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm"
-            style={
-              wakeStatus === 'ready'
-                ? {
-                    background: 'rgba(34,197,94,0.12)',
-                    border: '1px solid rgba(34,197,94,0.30)',
-                    color: '#4ade80',
-                  }
-                : {
-                    background: 'rgba(251,191,36,0.12)',
-                    border: '1px solid rgba(251,191,36,0.30)',
-                    color: '#fbbf24',
-                  }
-            }
-          >
-            {wakeStatus === 'waking' ? (
-              <>
-                <svg className="h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeDasharray="60"
-                    strokeDashoffset="20"
-                  />
-                </svg>
-                Backend waking up from idle —
-                <span className="ml-1 font-mono tabular-nums opacity-70">
-                  {(wakeMs / 1000).toFixed(1)}s
-                </span>
-              </>
-            ) : wakeStatus === 'ready' ? (
-              <>
-                <svg
-                  className="h-4 w-4 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
+      {wakeStatus && (
+        <div
+          className="mx-5 mt-3 flex items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm"
+          style={{
+            position: 'sticky',
+            top: '3.5rem',
+            zIndex: 30,
+            ...(wakeStatus === 'ready'
+              ? {
+                  background: 'rgba(34,197,94,0.12)',
+                  border: '1px solid rgba(34,197,94,0.30)',
+                  color: '#4ade80',
+                }
+              : {
+                  background: 'rgba(251,191,36,0.12)',
+                  border: '1px solid rgba(251,191,36,0.30)',
+                  color: '#fbbf24',
+                }),
+          }}
+        >
+          {wakeStatus === 'waking' ? (
+            <>
+              <svg className="h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
                   stroke="currentColor"
-                  strokeWidth="2.5"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                Backend ready
-              </>
-            ) : (
-              <>
-                <svg className="h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeDasharray="60"
-                    strokeDashoffset="20"
-                  />
-                </svg>
-                Backend resolving request…
-              </>
-            )}
-          </div>
-        )}
+                  strokeWidth="3"
+                  strokeDasharray="60"
+                  strokeDashoffset="20"
+                />
+              </svg>
+              Backend waking up from idle —
+              <span className="ml-1 font-mono tabular-nums opacity-70">
+                {(wakeMs / 1000).toFixed(1)}s
+              </span>
+            </>
+          ) : wakeStatus === 'ready' ? (
+            <>
+              <svg
+                className="h-4 w-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Backend ready
+            </>
+          ) : (
+            <>
+              <svg className="h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeDasharray="60"
+                  strokeDashoffset="20"
+                />
+              </svg>
+              Backend resolving request…
+            </>
+          )}
+        </div>
+      )}
+      <main className="w-full px-5 py-8">
         <div className="flex flex-col gap-6 lg:flex-row">
           <FilterSidebar
             value={filters}
