@@ -248,6 +248,7 @@ export default function App() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginLeft: 'auto' }}>
             {backendRuntime && (
               <span
+                className="hidden sm:inline"
                 style={
                   backendRuntime === 'gke'
                     ? {
